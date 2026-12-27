@@ -170,7 +170,7 @@ if (hud) {
       perk:'Saurian Gridrunner who slices through the Hypergrid.', synergy:'Schematic value. Hypercoder digs for Schematics and Bounties, and discounted upgrades keep the Squadron online.',
       act:1, intent:1, notes:2 },
     { id:'ko', name:'Ko Tetsutora', color:'#24e5ff', rgb:'36,229,255', relic:'assets/art/hud-ko.webp', relicName:'Renegade Enforcer',
-      perk:'Raizo Renegade Enforcer with a heavy cannon.', synergy:'Overdrive assault. Dock Ko into a Mech, flip to Overdrive, and push damage straight into enemy Shields.',
+      perk:'Raizo Renegade Enforcer who wields a spiked Kanabō.', synergy:'Overdrive assault. Dock Ko into a Mech, flip to Overdrive, and push damage straight into enemy Shields.',
       act:2, intent:1, notes:2 },
     { id:'pixel', name:'Pixel Pop', color:'#ffd15c', rgb:'255,209,92', relic:'assets/art/hud-pixel.webp', relicName:'Holostar Icon',
       perk:'Glowblin Holostar Icon and starfighter pilot.', synergy:'Harmony support. Holostar draw keeps the hand full, and docked starfighters gain steady bonus power.',

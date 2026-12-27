@@ -7,6 +7,7 @@ from PIL import Image
 sys.path.insert(0, '/workspace/neon-odyssey-revamp/scripts')
 R = Path('/workspace/neon-odyssey-revamp'); A = (R/'assets/art/revamp').as_uri(); F = (R/'fonts').as_uri()
 TP = Path('/workspace/neon-odyssey-revamp-work/alex_tpl').as_uri()
+BP = Path('/workspace/neon-odyssey-revamp-work/badges_v2').as_uri()  # clean vector badges (build_badges_v2.py)
 OUT = R/'assets/cards/revamp'; OUT.mkdir(parents=True, exist_ok=True)
 CARDS = json.loads((R/'scripts/revamp_cards.json').read_text())
 src = (R/'scripts/render_cards_revamp.py').read_text()
@@ -55,6 +56,9 @@ CSS = BASE + '''
 .gold .rim{padding:12px;background:linear-gradient(135deg,#5a3006,#ffe9a0 18%,#b8730f 34%,#fff6c8 50%,#8a4f08 66%,#ffd560 82%,#4a2604);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .gold .ax-tag img{filter:hue-rotate(125deg) saturate(1.6) brightness(1.15)}.gold .ax-tag span{color:#2a1500;text-shadow:0 1px 0 #fff3c0}
 .gold .ax-fill{background:linear-gradient(180deg,rgba(40,22,3,.82),rgba(24,12,1,.88))}
+.iso,.iso body,.iso .card{background:transparent!important}.iso *{visibility:hidden!important;text-shadow:none!important;filter:none!important}
+.iso .art::before,.iso .art::after,.iso .card::before,.iso .card::after{display:none!important}
+.iso .on.mi>img{visibility:visible!important}.iso .on.mt .ax-num,.iso .on.mt .ax-num *,.iso .on.mt>span{visibility:visible!important}
 .ax-foot b{display:inline-block;padding:9px 30px 8px;background:rgba(6,8,18,.72);clip-path:polygon(3% 0,97% 0,100% 100%,0 100%)}
 '''
 def card_html(c):
@@ -67,12 +71,12 @@ def card_html(c):
 <div class="ax" style="{at(98,1563,1547,633,True)}"><img src="{TP}/panel_{pk}.png"></div>
 <div class="ax-name"><div class="sl" style="left:-10px;width:150px;margin-top:10px"></div><div class="sl" style="right:-20px;width:120px;margin-top:-26px;transform:rotate(-3deg) scaleX(-1)"></div>
  <h1 id="nm" data-t="{name}"><span>{name}</span></h1><div class="sp" style="left:30px;top:6px"></div><div class="sp" style="right:10px;top:-4px"></div></div>
-<div class="ax ax-rib" style="{at(380,262,840,190)}"><img src="{TP}/subtitle-ribbon.png"><span id="rb">{html.escape(c['type'])}</span></div>
-<div class="ax ax-tag" style="{at(1080,352,620,180)}"><img src="{TP}/tag_purple.png"><span id="tg">{TAG[c['tier']]}</span></div>
-<div class="ax" style="{at(40,40,380,370)}"><img src="{TP}/cost_{pk}.png"><div class="ax-num" style="font-size:132px">{c['cost']}<i>NOTES</i></div></div>
+<div class="ax ax-rib abd" id="b-rib" style="{at(380,262,840,190)}"><img src="{TP}/subtitle-ribbon.png"><span id="rb">{html.escape(c['type'])}</span></div>
+<div class="ax ax-tag abd" id="b-tag" style="{at(1080,352,620,180)}"><img src="{TP}/tag_purple.png"><span id="tg">{TAG[c['tier']]}</span></div>
+<div class="ax abd" id="b-cost" style="{at(40,40,380,370)}"><img src="{BP}/cost_{pk}.png"><div class="ax-num" data-n="132" style="font-size:132px">{c['cost']}<i>NOTES</i></div></div>
 <div class="ax-rules"><p id="rt">{rules(c['text'])}</p></div>
-<div class="ax" style="{at(30,1940,370,360,True)}"><img src="{TP}/atk_orange.png"><div class="ax-num" style="font-size:118px;padding-top:8px">{c['atk']}<i>ATK</i></div></div>
-<div class="ax" style="{at(1270,1925,340,315,True)}"><img src="{TP}/shield_{pk}.png"><div class="ax-num" style="font-size:112px;padding-bottom:6px">{c['hull']}<i>HULL</i></div></div>
+<div class="ax abd" id="b-atk" style="{at(30,1940,370,360,True)}"><img src="{BP}/atk_orange.png"><div class="ax-num" data-n="118" style="font-size:118px">{c['atk']}<i>ATK</i></div></div>
+<div class="ax abd" id="b-hull" style="{at(1270,1925,340,315,True)}"><img src="{BP}/shield_{pk}.png"><div class="ax-num" data-n="112" style="font-size:112px">{c['hull']}<i>HULL</i></div></div>
 <div class="rim"></div><div class="ax-foot"><b>NEON ODYSSEY TCG &middot; &copy; AVANTRIS &middot; {c['num']} &middot; {html.escape(c['rarity']).upper()}</b></div>
 </div>
 <script>
@@ -80,6 +84,74 @@ const h=document.getElementById('nm');let f=128;h.style.fontSize=f+'px';while(h.
 for(const id of ['rb','tg']){{const e=document.getElementById(id);let z=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+1&&z>18){{z-=1;e.style.fontSize=z+'px'}}}}
 const r=document.getElementById('rt');let g=38;r.style.fontSize=g+'px';while(r.scrollHeight>r.parentElement.clientHeight&&g>26){{g-=1;r.style.fontSize=g+'px'}}
 </script></body></html>'''
+# Optical alignment (Dec 27, 2026): every badge number/label and every slanted banner label is centred on the
+# measured ink of the rendered glyphs, not on the CSS box. Badge centre = centroid of the badge's deep interior
+# (distance transform of the rendered badge alpha), banner angle = line fit through the banner's mid-line.
+import numpy as np
+from scipy import ndimage
+LOG = {}
+def shot_alpha(pg):
+    import io
+    return np.asarray(Image.open(io.BytesIO(pg.screenshot(omit_background=True))).getchannel('A'))
+def iso(pg, bid, mode):
+    pg.evaluate("""([b,m])=>{const d=document.documentElement;document.querySelectorAll('.abd').forEach(e=>e.classList.remove('on','mi','mt'));
+      if(!b){d.classList.remove('iso');return}d.classList.add('iso');const e=document.getElementById(b);e.classList.add('on',m)}""", [bid, mode])
+def ink_box(a, thr=60):
+    ys, xs = np.nonzero(a > thr)
+    return xs.min(), ys.min(), xs.max(), ys.max(), xs, ys
+def badge_geom(a):
+    m = a > 128
+    m = ndimage.binary_fill_holes(m)
+    d = ndimage.distance_transform_edt(m)
+    core = d >= 0.5*d.max()
+    ys, xs = np.nonzero(core)
+    return dict(mask=m, dist=d, cx=xs.mean(), cy=ys.mean())
+def band_geom(a):
+    m = ndimage.binary_fill_holes(a > 128)
+    cols = np.nonzero(m.any(axis=0))[0]; x0, x1 = cols.min(), cols.max()
+    X, top, bot = [], [], []
+    for x in range(int(x0+(x1-x0)*.15), int(x0+(x1-x0)*.85)):
+        yy = np.nonzero(m[:, x])[0]
+        if len(yy): X.append(x); top.append(yy.min()); bot.append(yy.max())
+    X = np.array(X, float); top = np.array(top, float); bot = np.array(bot, float); mid = (top+bot)/2
+    k, b0 = np.polyfit(X, mid, 1); kt = np.polyfit(X, top, 1)[0]; kb = np.polyfit(X, bot, 1)[0]
+    cx = (x0+x1)/2
+    return dict(mask=m, cx=cx, cy=k*cx+b0, ang=float(np.degrees(np.arctan(k))), ang_top=float(np.degrees(np.arctan(kt))),
+                ang_bot=float(np.degrees(np.arctan(kb))), thick=float(np.median(bot-top)))
+def apply(pg, bid, dx, dy, k, ang=None):
+    pg.evaluate("""([b,dx,dy,k,ang])=>{const e=document.getElementById(b);
+      const t=e.querySelector('.ax-num')||e.querySelector('span');
+      if(t.classList.contains('ax-num')){const n=+t.dataset.n;t.style.fontSize=(n*k)+'px';const i=t.querySelector('i');i.style.fontSize=(38*k)+'px';
+        i.style.webkitTextStroke=(6*Math.max(k,.8))+'px #0b1022';t.style.webkitTextStroke=(7*Math.max(k,.8))+'px #0b1022'}
+      else{if(!t.dataset.f)t.dataset.f=parseFloat(getComputedStyle(t).fontSize);t.style.fontSize=(t.dataset.f*k)+'px';t.style.padding='0'}
+      t.style.transform='translate('+dx+'px,'+dy+'px)'+(ang===null?'':' rotate('+ang+'deg)');}""", [bid, dx, dy, k, ang])
+def align(pg, slug):
+    res = {}
+    for bid in ['b-cost', 'b-atk', 'b-hull', 'b-rib', 'b-tag']:
+        band = bid in ('b-rib', 'b-tag')
+        iso(pg, bid, 'mi'); a = shot_alpha(pg)
+        g = band_geom(a) if band else badge_geom(a)
+        margin = max(4, g['thick']*0.16) if band else 14
+        inner = ndimage.binary_erosion(g['mask'], iterations=int(round(margin)))
+        dx = dy = 0.0; k = 1.0; ang = g['ang'] if band else None
+        for it in range(14):
+            apply(pg, bid, dx, dy, k, ang); iso(pg, bid, 'mt'); t = shot_alpha(pg)
+            x0, y0, x1, y1, xs, ys = ink_box(t)
+            if band:   # centre along the banner's own axis
+                c, s_ = np.cos(np.radians(-g['ang'])), np.sin(np.radians(-g['ang']))
+                u = (xs-g['cx'])*c - (ys-g['cy'])*s_; v = (xs-g['cx'])*s_ + (ys-g['cy'])*c
+                eu, ev = (u.min()+u.max())/2, (v.min()+v.max())/2
+                r = np.radians(g['ang']); ex = eu*np.cos(r) - ev*np.sin(r); ey = eu*np.sin(r) + ev*np.cos(r)
+            else:
+                ex, ey = (x0+x1)/2 - g['cx'], (y0+y1)/2 - g['cy']
+            out = (~inner[ys, xs]).mean()
+            if abs(ex) < 0.6 and abs(ey) < 0.6 and out == 0: break
+            if out > 0 and abs(ex) < 1.5 and abs(ey) < 1.5: k *= 0.96
+            dx -= ex; dy -= ey
+        iso(pg, None, None)
+        res[bid] = dict(err_x=round(float(ex), 2), err_y=round(float(ey), 2), scale=round(k, 3), outside=round(float(out), 4),
+                        dx=round(dx, 1), dy=round(dy, 1), **({'angle': round(g['ang'], 2), 'top_edge': round(g['ang_top'], 2), 'bottom_edge': round(g['ang_bot'], 2)} if band else {}))
+    return res
 only = set(sys.argv[1:])
 tmp = Path('/tmp/no_alex'); tmp.mkdir(exist_ok=True)
 with sync_playwright() as p:
@@ -89,10 +161,12 @@ with sync_playwright() as p:
         if only and c['slug'] not in only: continue
         f = tmp/(c['slug'] + '.html'); f.write_text(card_html(c))
         pg.goto(f.as_uri()); pg.wait_for_timeout(700)
+        LOG[c['slug']] = align(pg, c['slug']); pg.wait_for_timeout(200)
         png = tmp/(c['slug'] + '.png'); pg.screenshot(path=str(png), omit_background=True)
         im = Image.open(png).convert('RGBA')
         im.convert('RGB').save(OUT/(c['slug'] + '.jpg'), quality=93)
         im.resize((900, 1260), Image.LANCZOS).save(OUT/(c['slug'] + '.webp'), quality=90, method=6)
         im.resize((600, 840), Image.LANCZOS).save(OUT/(c['slug'] + '-sm.webp'), quality=88, method=6)
-        print('rendered', c['slug'])
+        print('rendered', c['slug'], json.dumps(LOG[c['slug']]))
     b.close()
+Path('/workspace/tcg-venture/neon-odyssey/revamp-qa/align-work/alignment-log.json').write_text(json.dumps(LOG, indent=1))
