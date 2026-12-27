@@ -113,7 +113,7 @@ function tagCards(){
     var tag = t.querySelector('.tag'); var tx = tag ? tag.textContent.toLowerCase() : '';
     var fx = 'std';
     if (tx.indexOf('rainbow') > -1) fx = 'holo';
-    else if (tx.indexOf('borderless') > -1) fx = 'full';
+    else if (tx.indexOf('etched') > -1) fx = 'full';
     else if (tx.indexOf('cosmic') > -1) fx = 'cosmic';
     else if (tx.indexOf('chrome') > -1) fx = 'relic';
     else if (tx.indexOf('24k') > -1) fx = 'gold';

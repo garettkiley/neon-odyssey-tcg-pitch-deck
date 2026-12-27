@@ -20,10 +20,10 @@ def radial(cx, cy, rx, ry, color, strength):
     return a, np.array(color, float)
 
 SKUS = {
- 'sku-booster-pack':   dict(bg='_src/official/outrunners-keyart.png', fy=0.35, fx=0.45, tint=(255,46,147), rim=(36,229,255), horizon=0.70),
- 'sku-booster-box':    dict(bg='_src/official/outrunners-keyart.png', fy=0.25, fx=0.7, tint=(139,92,246), rim=(255,46,147), horizon=0.66),
- 'sku-starter-decks':  dict(bg='_src/official/outrunners-keyart.png', fy=0.5, fx=0.2, tint=(36,229,255), rim=(255,46,147), horizon=0.70),
- 'sku-collector-box':  dict(bg='_src/official/neon-odyssey-banner-4000.jpg', fy=0.4, fx=0.5, tint=(255,46,147), rim=(139,92,246), horizon=0.68),
+ 'sku-booster-pack':   dict(bg='/workspace/neon-odyssey-revamp-work/sky-plate.jpg', fy=0.35, fx=0.45, tint=(255,46,147), rim=(36,229,255), horizon=0.70),
+ 'sku-booster-box':    dict(bg='/workspace/neon-odyssey-revamp-work/sky-plate.jpg', fy=0.25, fx=0.7, tint=(139,92,246), rim=(255,46,147), horizon=0.66),
+ 'sku-starter-decks':  dict(bg='/workspace/neon-odyssey-revamp-work/sky-plate.jpg', fy=0.5, fx=0.2, tint=(36,229,255), rim=(255,46,147), horizon=0.70),
+ 'sku-collector-box':  dict(bg='/workspace/neon-odyssey-revamp-work/sky-plate.jpg', fy=0.4, fx=0.5, tint=(255,46,147), rim=(139,92,246), horizon=0.68),
 }
 
 for name, cfg in SKUS.items():

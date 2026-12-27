@@ -19,7 +19,7 @@ def at(x, y, w, h, bottom=False):
 PAL = {'ziggy-woog':('red',['#fff0ea','#ff6a55','#b3121c']),'pixel-pop':('green',['#f2ffe6','#8cf06a','#1f8f2c']),
  'ko-tetsutora':('blue',['#f2fbff','#8fd6ff','#1d6fd6']),'ophelia-kalos':('orange',['#fff4dc','#ffa646','#c2400c']),
  'rhapsody-crew':('purple',['#fff0ff','#ff7ae0','#8f22b8']),'pyke-starfall':('gold',['#fffbe0','#ffd04a','#b46e00'])}
-TAG = {'standard':'STANDARD · UNCOMMON','foil':'HOLO FOIL · RARE','fullart':'FULL ART · RARE','chrome':'SYNTHWAVE CHROME · CHASE','cosmic':'COSMIC NEBULA · CHASE','gold':'24K GOLD · 001/100'}
+TAG = {'standard':'STANDARD · UNCOMMON','foil':'HOLO FOIL · RARE','etched':'STARLIGHT ETCHED · RARE','chrome':'SYNTHWAVE CHROME · CHASE','cosmic':'COSMIC NEBULA · CHASE','gold':'24K GOLD · 001/100'}
 CSS = BASE + '''
 .card{border-radius:44px}
 .art::after{height:260px;background:linear-gradient(0deg,rgba(5,3,15,.85) 0,rgba(5,3,15,.5) 90px,rgba(5,3,15,0) 260px)}
@@ -45,6 +45,16 @@ CSS = BASE + '''
 .ax-rules .ln{display:block;margin:4px 0}
 .ax-rules b.ab{font-weight:800;color:#fff}.ax-rules b.kw{font-weight:800;color:var(--n2)}
 .ax-foot{position:absolute;z-index:11;left:0;right:0;top:1604px;text-align:center;font:700 21px/1 Int;letter-spacing:.3px;color:#f2f2f6;text-shadow:0 2px 3px #000}
+.rim{position:absolute;inset:0;z-index:13;border-radius:44px;pointer-events:none}
+.etched .rim{padding:11px;background:conic-gradient(from 210deg,#f4fbff,#9fd8ff,#ffd6f6,#c9f7ff,#ffffff,#b9c8ff,#f4fbff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 10px rgba(160,220,255,.9))}
+.etched .fx1{mix-blend-mode:soft-light;opacity:.5;background:repeating-linear-gradient(62deg,rgba(255,255,255,.55) 0 1px,rgba(255,255,255,0) 1px 6px),repeating-linear-gradient(-62deg,rgba(190,225,255,.45) 0 1px,rgba(255,255,255,0) 1px 6px)}
+.etched .fx2{mix-blend-mode:screen;opacity:.2;background:linear-gradient(128deg,rgba(255,255,255,0) 18%,rgba(170,220,255,.85) 32%,rgba(255,190,245,.6) 42%,rgba(255,255,255,0) 56%,rgba(150,255,235,.5) 72%,rgba(255,255,255,0) 84%)}
+.etched .fx3{mix-blend-mode:screen;opacity:.9;background:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(3px 3px at 78% 12%,#e6f6ff,transparent),radial-gradient(2px 2px at 64% 36%,#fff,transparent),radial-gradient(2.5px 2.5px at 22% 52%,#dff,transparent),radial-gradient(2px 2px at 88% 58%,#fff,transparent),radial-gradient(2px 2px at 40% 8%,#fff,transparent);background-size:300px 300px}
+.etched .ax-name h1 span{background:linear-gradient(180deg,#ffffff 8%,#cfe6ff 40%,#7fa6d6 55%,#eaf6ff 80%,#ffffff)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.etched .ax-tag img{filter:grayscale(1) brightness(1.5) contrast(1.1) drop-shadow(0 0 8px rgba(160,220,255,.8))}.etched .ax-tag span{color:#0d1a3a;text-shadow:0 1px 0 #fff}
+.gold .rim{padding:12px;background:linear-gradient(135deg,#5a3006,#ffe9a0 18%,#b8730f 34%,#fff6c8 50%,#8a4f08 66%,#ffd560 82%,#4a2604);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.gold .ax-tag img{filter:hue-rotate(125deg) saturate(1.6) brightness(1.15)}.gold .ax-tag span{color:#2a1500;text-shadow:0 1px 0 #fff3c0}
+.gold .ax-fill{background:linear-gradient(180deg,rgba(40,22,3,.82),rgba(24,12,1,.88))}
 .ax-foot b{display:inline-block;padding:9px 30px 8px;background:rgba(6,8,18,.72);clip-path:polygon(3% 0,97% 0,100% 100%,0 100%)}
 '''
 def card_html(c):
@@ -63,7 +73,7 @@ def card_html(c):
 <div class="ax-rules"><p id="rt">{rules(c['text'])}</p></div>
 <div class="ax" style="{at(30,1940,370,360,True)}"><img src="{TP}/atk_orange.png"><div class="ax-num" style="font-size:118px;padding-top:8px">{c['atk']}<i>ATK</i></div></div>
 <div class="ax" style="{at(1270,1925,340,315,True)}"><img src="{TP}/shield_{pk}.png"><div class="ax-num" style="font-size:112px;padding-bottom:6px">{c['hull']}<i>HULL</i></div></div>
-<div class="ax-foot"><b>NEON ODYSSEY TCG &middot; &copy; AVANTRIS &middot; {c['num']} &middot; {html.escape(c['rarity']).upper()}</b></div>
+<div class="rim"></div><div class="ax-foot"><b>NEON ODYSSEY TCG &middot; &copy; AVANTRIS &middot; {c['num']} &middot; {html.escape(c['rarity']).upper()}</b></div>
 </div>
 <script>
 const h=document.getElementById('nm');let f=128;h.style.fontSize=f+'px';while(h.getBoundingClientRect().width>h.parentElement.clientWidth-20&&f>64){{f-=2;h.style.fontSize=f+'px'}}
