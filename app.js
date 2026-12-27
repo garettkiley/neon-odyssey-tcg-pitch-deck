@@ -181,7 +181,7 @@ if (hud) {
     { name:'Overdrive', detail:'Full throttle. Overdrive triggers boost Starfighter attack and discount burst effects.', icon:'atk' }
   ];
   var ACTS = [
-    { n:'Sector 1', name:'Titan IX' }, { n:'Sector 2', name:'Goro' }, { n:'Sector 3', name:'Astrovega' }, { n:'Sector 4', name:'Prismatic Pathway' }
+    { n:'Sector 1', name:'Titan IX' }, { n:'Sector 2', name:'Goro' }, { n:'Sector 3', name:'Astrovega' }, { n:'Sector 4', name:'Prismara' }
   ];
   var ICONS = {
     atk:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 3 L10 27 h11 l-3 18 18-26 H25 z" fill="#ff2e93" stroke="#ffd6ec" stroke-width="1.8" stroke-linejoin="round"/></svg>',

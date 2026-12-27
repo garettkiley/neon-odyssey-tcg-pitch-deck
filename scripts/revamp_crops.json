@@ -1,0 +1,44 @@
+{
+ "ziggy": [
+  "mv100.0.png",
+  1340,
+  0,
+  900,
+  115
+ ],
+ "pixel": [
+  "t23.5.png",
+  1395,
+  0,
+  1028,
+  60
+ ],
+ "ko": [
+  "t166.9.png",
+  650,
+  0,
+  1028,
+  140
+ ],
+ "ophelia": [
+  "mv138.5.png",
+  1392,
+  0,
+  860,
+  100
+ ],
+ "crew": [
+  "/workspace/neon-odyssey-revamp-work/outrunners-keyart-clean.png",
+  1690,
+  430,
+  1000,
+  0
+ ],
+ "pyke-gold": [
+  "/workspace/neon-odyssey-tcg-pitch-deck/assets/art/v5/pyke-gold.jpg",
+  28,
+  0,
+  1143,
+  110
+ ]
+}
