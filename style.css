@@ -652,8 +652,6 @@ h3,.sku figcaption b,.road b{font-family:'Russo One','Orbitron',sans-serif;lette
   .bar{gap:12px;padding-left:16px;padding-right:16px}
 }
 
-<<<<<<< HEAD
-=======
 /* v5 hero fix: crisp official logo with no dark shadow box, official card fan visible on tablet + mobile */
 .lockup .vlogo,.lockup.small .vlogo{filter:drop-shadow(0 0 22px rgba(255,46,147,.28))}
 #coc-gate .coc-logo{filter:none}
@@ -691,7 +689,6 @@ html{scroll-padding-top:76px}
 @media (max-width:1180px){.hero .lockup .tcg-pill{margin-top:10px}}
 @media (max-width:640px){.hero .lockup .tcg-pill{margin-top:16px}}
 
->>>>>>> ee500b5 (Neon Odyssey v9: official full-scene card, HUD portrait and packaging art, mobile hero cards, readable copy contrast)
 /* ===================== contrast hotfix: readable copy over bright backdrops ===================== */
 .s .lead,.contact .lead,.s .note,.s .deck-sub{
   color:#ffffff;
