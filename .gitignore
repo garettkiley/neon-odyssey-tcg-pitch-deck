@@ -1,0 +1,5 @@
+_src/
+qa_renders/
+__pycache__/
+*.pyc
+.DS_Store
