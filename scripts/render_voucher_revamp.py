@@ -44,8 +44,8 @@ H=f'''<!doctype html><html><head><meta charset="utf-8"><style>@font-face{{font-f
 </style></head><body><div class="wrap"><div class="bleed"></div><div class="border"></div>
 <div class="art"><img src="{ART}"></div>
 <div class="title">Stardust Companion Code</div>
-<div class="sub">OPTIONAL DIGITAL COSMETIC INSERT</div>
-<div class="strip"><div class="qr">{QR}</div><div class="txt"><small>SCAN OR ENTER CODE</small><div class="code">NEO-0000-SAMPLE</div><p>Unlock an optional Neon Odyssey cosmetic, such as a virtual tabletop token or profile badge. Cosmetic only. Subject to Avantris Entertainment approval.</p></div></div>
+<div class="sub">OPTIONAL COMPANION INSERT</div>
+<div class="strip"><div class="qr">{QR}</div><div class="txt"><small>SCAN OR ENTER CODE</small><div class="code">NEO-0000-SAMPLE</div><p>Unlock an optional virtual tabletop token or profile badge, then explore more Neon Odyssey books, maps, and gear. Subject to Avantris approval.</p></div></div>
 <div class="foot"><img src="{RAG}">ROYAL AUTHORITY GAMES · SAMPLE ONLY</div><div class="sheen"></div></div></body></html>'''
 f=Path('/tmp/voucher_revamp.html'); f.write_text(H)
 with sync_playwright() as p:
