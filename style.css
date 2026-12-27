@@ -642,3 +642,12 @@ h3,.sku figcaption b,.road b{font-family:'Russo One','Orbitron',sans-serif;lette
 @media (max-width:380px){
   .brand-short{font-size:13px}
 }
+
+/* v4: glossary line + 1280px desktop nav breathing room */
+.gloss{margin:22px auto 0;max-width:760px;text-align:center;font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.06em;color:#dcd9f5;font-size:15px}
+@media (min-width:1181px) and (max-width:1360px){
+  .desktop-nav{gap:0}
+  .desktop-nav a{font-size:12.5px;letter-spacing:.035em;padding:7px 5px}
+  .brand{font-size:14px;letter-spacing:.03em}
+  .bar{gap:12px;padding-left:16px;padding-right:16px}
+}

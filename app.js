@@ -146,7 +146,7 @@ function countUp(el){
     if (k < 1) requestAnimationFrame(step); else el.textContent = el.__final;
   })(t0);
 }
-if (!reduce && 'IntersectionObserver' in window) {
+if (false && !reduce && 'IntersectionObserver' in window) {
   var counters = [];
   document.querySelectorAll('.hero-stats b, .stat-grid .stat b').forEach(function(el){
     var txt = el.textContent.trim();
@@ -168,13 +168,13 @@ if (hud) {
       act:0, intent:0, notes:2 },
     { id:'ziggy', name:'Ziggy Woog', color:'#7dff6b', rgb:'125,255,107', relic:'assets/art/hud-ziggy.webp', relicName:'Hypercoder Gridrunner',
       perk:'Saurian Gridrunner who slices through the Hypergrid.', synergy:'Schematic value. Hypercoder digs for Schematics and Bounties, and discounted upgrades keep the Squadron online.',
-      act:1, intent:1, notes:3 },
+      act:1, intent:1, notes:2 },
     { id:'ko', name:'Ko Tetsutora', color:'#24e5ff', rgb:'36,229,255', relic:'assets/art/hud-ko.webp', relicName:'Renegade Enforcer',
       perk:'Raizo Renegade Enforcer with a heavy cannon.', synergy:'Overdrive assault. Dock Ko into a Mech, flip to Overdrive, and push damage straight into enemy Shields.',
-      act:2, intent:1, notes:5 },
+      act:2, intent:1, notes:2 },
     { id:'pixel', name:'Pixel Pop', color:'#ffd15c', rgb:'255,209,92', relic:'assets/art/hud-pixel.webp', relicName:'Holostar Icon',
       perk:'Glowblin Holostar Icon and starfighter pilot.', synergy:'Harmony support. Holostar draw keeps the hand full, and docked starfighters gain steady bonus power.',
-      act:3, intent:0, notes:7 }
+      act:3, intent:0, notes:2 }
   ];
   var INTENTS = [
     { name:'Harmony', detail:'Steady tempo. Harmony triggers restore Shields and keep your crew drawing cards.', icon:'def' },
@@ -225,15 +225,6 @@ if (hud) {
   var intentBtn = document.getElementById('sh-intent');
   if (intentBtn) intentBtn.addEventListener('click', function(){ pausedUntil = Date.now() + 8000; setIntent(intentIdx + 1, true); });
   select(0, false);
-  if (!reduce) {
-    timer = setInterval(function(){
-      if (!visible || document.visibilityState !== 'visible') return;
-      if (Date.now() < pausedUntil) { setIntent(intentIdx + 1, true); return; }
-      select(cur + 1, true);
-    }, 3800);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function(en){ en.forEach(function(x){ visible = x.isIntersecting; }); }, {threshold:0.2}).observe(hud);
-    } else visible = true;
-  }
+  /* v4: HUD stays player-driven. No auto-cycle. */
 }
 })();
